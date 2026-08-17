@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: omnivoice_postgres
+    environment:
+      POSTGRES_DB: omnivoice_db
+      POSTGRES_USER: omnivoice_user
+      POSTGRES_PASSWORD: omnivoice_secret_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: omnivoice_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: omnivoice_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://omnivoice_user:omnivoice_secret_password@postgres:5432/omnivoice_db
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5:7b
+      - WHISPER_MODEL=base
+      - EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+      - JWT_SECRET=production_super_secret_omnivoice_key_2026
+    depends_on:
+      - postgres
+      - ollama
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: omnivoice_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  ollama_data:

@@ -1,0 +1,24 @@
+# Python & Backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+omnivoice.db
+faiss_indexes/
+.pytest_cache/
+
+# Node & Frontend
+node_modules/
+dist/
+.vite/
+
+# Environment & Secrets
+.env
+*.pem
+*.log
+
+# Docker & IDE
+.idea/
+.vscode/
+.DS_Store
