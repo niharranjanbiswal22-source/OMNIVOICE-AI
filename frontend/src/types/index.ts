@@ -1,11 +1,12 @@
 export type VoiceState = 'idle' | 'listening' | 'processing' | 'thinking' | 'speaking';
 
 export interface User {
-  id: str;
+  id: string;
   name: string;
   email: string;
   created_at?: string;
 }
+
 
 export interface SourceCitation {
   document_id: string;
