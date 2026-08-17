@@ -4,11 +4,13 @@ import {
   JobMatchResponse, CompareResponse, AnalyticsMetrics 
 } from '../types';
 
-const API_BASE = '/api';
+const BACKEND_URL = import.meta.env.VITE_API_URL || '';
+const API_BASE = BACKEND_URL ? `${BACKEND_URL.replace(/\/$/, '')}/api` : '/api';
 
 export const api = axios.create({
   baseURL: API_BASE,
 });
+
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('omnivoice_token');
